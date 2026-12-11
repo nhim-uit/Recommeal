@@ -27,8 +27,10 @@ msg["To"] = receiver_email
 
 msg.set_content(f"It's time for {pick_meal(meal)}", charset="utf-8")
 
-with smtplib.SMTP('smtp.gmail.com', port=465, timeout=20) as connection:
-    # connection.starttls()
+with smtplib.SMTP('smtp.gmail.com', port=587, timeout=20) as connection:
+    connection.ehlo()
+    connection.starttls()
+    connection.ehlo()
     connection.login(user=my_email, password=my_password)
     connection.send_message(msg)
 

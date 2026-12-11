@@ -30,19 +30,7 @@ jobs:
 
       - name: Test Gmail SMTP connectivity
         run: |
-          python - <<'PY'
-          import socket
-
-          for port in (465, 587):
-              try:
-                  sock = socket.create_connection(
-                      ("smtp.gmail.com", port), timeout=10
-                  )
-                  print(f"Port {port}: CONNECTED")
-                  sock.close()
-              except Exception as e:
-                  print(f"Port {port}: FAILED - {e}")
-          PY   
+          python -c "import socket; s=socket.create_connection(('smtp.gmail.com', 587), timeout=10); print('Port 587: CONNECTED'); s.close()"
 
       - name: Run meal recommendation
         env:
