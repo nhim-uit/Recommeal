@@ -10,6 +10,7 @@ my_password = os.getenv('EMAIL_PASSWORD')
 receiver_email = os.getenv('RECEIVER_EMAIL')
 
 now = datetime.now()
+meal = ""
 
 if now.hour == 7:
     meal = "breakfast"
