@@ -17,7 +17,7 @@ if now.hour == 7:
     meal = "breakfast"
 elif now.hour == 12:
     meal = "lunch"
-elif now.hour == 19:
+elif now.hour == 21:
     meal = "dinner"
 
 
