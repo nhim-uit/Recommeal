@@ -1,11 +1,9 @@
 import smtplib
-from dotenv import load_dotenv
-import os
+
 from send_meal import pick_meal
 from datetime import datetime
 from email.message import EmailMessage
 
-load_dotenv()
 
 my_email = os.getenv('MY_EMAIL')
 my_password = os.getenv('EMAIL_PASSWORD')
