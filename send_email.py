@@ -41,7 +41,7 @@ try:
     context = ssl.create_default_context()
 
     with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as connection:
-        connection.set_debuglevel(1)
+        # connection.set_debuglevel(1)
 
         print("Connecting to Gmail...")
         connection.ehlo()
