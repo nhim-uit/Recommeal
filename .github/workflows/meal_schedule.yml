@@ -1,0 +1,35 @@
+
+name: Daily Meal Recommendation
+
+on:
+  schedule:
+    # 07:13 Vietnam time
+    - cron: "13 0 * * *"
+
+    # 12:13 Vietnam time
+    - cron: "13 5 * * *"
+
+    # 18:13 Vietnam time
+    - cron: "13 11 * * *"
+
+  workflow_dispatch:
+
+jobs:
+  recommend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run meal recommendation
+        env:
+          MY_EMAIL: ${{ secrets.MY_EMAIL }}
+          MY_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          RECEIVER_EMAIL: ${{ secrets.RECEIVER_EMAIL }}
+        run: python send_email.py
