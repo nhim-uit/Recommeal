@@ -1,5 +1,5 @@
 import smtplib
-
+import os
 from send_meal import pick_meal
 from datetime import datetime
 from email.message import EmailMessage
