@@ -7,8 +7,9 @@ from email.message import EmailMessage
 
 load_dotenv()
 
-my_email = 'alex.test.app.7@gmail.com'
+my_email = os.getenv('MY_EMAIL')
 my_password = os.getenv('EMAIL_PASSWORD')
+receiver_email = os.getenv('RECEIVER_EMAIL')
 
 now = datetime.now()
 
@@ -23,7 +24,7 @@ elif now.hour == 19:
 msg = EmailMessage()
 msg["Subject"] = f"Hello, it's time to have {meal} 😁❤️"
 msg["From"] = my_email
-msg["To"] = "alexisfun065@gmail.com"
+msg["To"] = receiver_email
 
 msg.set_content(f"It's time for {pick_meal(meal)}", charset="utf-8")
 
