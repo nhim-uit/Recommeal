@@ -20,9 +20,8 @@ if now.hour == 7:
     meal = "breakfast"
 elif now.hour == 12:
     meal = "lunch"
-elif now.hour == 18:
+elif now.hour == 19:
     meal = "dinner"
-
 
 msg = EmailMessage()
 msg["Subject"] = f"Hello, it's time to have {meal} 😁❤️"
@@ -35,23 +34,26 @@ msg.set_content(f"It's time for {pick_meal(meal)}", charset="utf-8")
 try:
     context = ssl.create_default_context()
 
-    with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as connection:
-        # connection.set_debuglevel(1)
+    if meal:
+        with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as connection:
+            # connection.set_debuglevel(1)
 
-        print("Connecting to Gmail...")
-        connection.ehlo()
+            print("Connecting to Gmail...")
+            connection.ehlo()
 
-        print("Starting TLS...")
-        connection.starttls(context=context)
-        connection.ehlo()
+            print("Starting TLS...")
+            connection.starttls(context=context)
+            connection.ehlo()
 
-        print("Authenticating...")
-        connection.login(my_email, my_password)
+            print("Authenticating...")
+            connection.login(my_email, my_password)
 
-        print("Sending email...")
-        connection.send_message(msg)
+            print("Sending email...")
+            connection.send_message(msg)
 
-    print("Email sent successfully!")
+        print("Email sent successfully!")
+    else:
+        print("blank meal")
 
 except Exception as e:
     print(f"Email error: {type(e).__name__}: {e}")
