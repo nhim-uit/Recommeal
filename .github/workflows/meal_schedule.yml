@@ -10,7 +10,7 @@ on:
     # - cron: "0 5 * * *"
 
     # 18:00 Vietnam time
-    - cron: "55 14 * * *"
+    - cron: "00 15 * * *"
     # - cron: "*/5 * * * *"
 
   workflow_dispatch:
@@ -27,6 +27,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      
+      - name: Install dependencies
+        run: pip install python-dotenv
 
       - name: Test Gmail SMTP connectivity
         run: |

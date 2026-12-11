@@ -3,6 +3,9 @@ import os
 from send_meal import pick_meal
 from datetime import datetime
 from email.message import EmailMessage
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 my_email = os.getenv('MY_EMAIL')
@@ -28,9 +31,7 @@ msg["To"] = receiver_email
 msg.set_content(f"It's time for {pick_meal(meal)}", charset="utf-8")
 
 with smtplib.SMTP('smtp.gmail.com', port=587, timeout=20) as connection:
-    connection.ehlo()
     connection.starttls()
-    connection.ehlo()
     connection.login(user=my_email, password=my_password)
     connection.send_message(msg)
 
