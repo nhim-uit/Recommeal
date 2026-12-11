@@ -8,9 +8,17 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-my_email = os.getenv('MY_EMAIL')
-my_password = os.getenv('EMAIL_PASSWORD')
-receiver_email = os.getenv('RECEIVER_EMAIL')
+my_email = os.environ('MY_EMAIL')
+my_password = os.environ('EMAIL_PASSWORD')
+receiver_email = os.environ('RECEIVER_EMAIL')
+
+required = ["MY_EMAIL", "EMAIL_PASSWORD", "RECEIVER_EMAIL"]
+
+for name in required:
+    if not os.environ.get(name):
+        raise ValueError(f"Missing GitHub Secret: {name}")
+
+print("All email credentials are configured.")
 
 now = datetime.now()
 meal = ""
