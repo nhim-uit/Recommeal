@@ -19,3 +19,11 @@ def get_lunch():
 
 def get_dinner():
     return random.choice(meals["dinner"])
+
+def pick_meal(meal_type):
+    if meal_type == "breakfast":
+        return get_breakfast()
+    elif meal_type == "lunch":
+        return get_lunch()
+    else:
+        return get_dinner()
