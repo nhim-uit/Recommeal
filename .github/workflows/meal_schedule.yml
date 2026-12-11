@@ -3,14 +3,15 @@ name: Daily Meal Recommendation
 
 on:
   schedule:
-    # 07:00 Vietnam time
-    - cron: "0 0 * * *"
+    # # 07:00 Vietnam time
+    # - cron: "0 0 * * *"
 
-    # 12:00 Vietnam time
-    - cron: "0 5 * * *"
+    # # 12:00 Vietnam time
+    # - cron: "0 5 * * *"
 
-    # 18:00 Vietnam time
-    - cron: "40 14 * * *"
+    # # 18:00 Vietnam time
+    # - cron: "40 14 * * *"
+    - cron: "*/5 * * * *"
 
   workflow_dispatch:
 
