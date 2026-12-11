@@ -4,6 +4,7 @@ from send_meal import pick_meal
 from datetime import datetime
 from email.message import EmailMessage
 from dotenv import load_dotenv
+import ssl
 
 load_dotenv()
 
@@ -11,14 +12,6 @@ load_dotenv()
 my_email = os.environ['MY_EMAIL']
 my_password = os.environ['EMAIL_PASSWORD']
 receiver_email = os.environ['RECEIVER_EMAIL']
-
-required = ["MY_EMAIL", "EMAIL_PASSWORD", "RECEIVER_EMAIL"]
-
-for name in required:
-    if not os.environ.get(name):
-        raise ValueError(f"Missing GitHub Secret: {name}")
-
-print("All email credentials are configured.")
 
 now = datetime.now()
 meal = ""
@@ -38,9 +31,35 @@ msg["To"] = receiver_email
 
 msg.set_content(f"It's time for {pick_meal(meal)}", charset="utf-8")
 
-with smtplib.SMTP('smtp.gmail.com', port=587, timeout=20) as connection:
-    connection.starttls()
-    connection.login(user=my_email, password=my_password)
-    connection.send_message(msg)
+# with smtplib.SMTP('smtp.gmail.com', port=587, timeout=20) as connection:
+#     connection.starttls()
+#     connection.login(user=my_email, password=my_password)
+#     connection.send_message(msg)
 
-print("Email sent successfully!")
+
+try:
+    context = ssl.create_default_context()
+
+    with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as connection:
+        connection.set_debuglevel(1)
+
+        print("Connecting to Gmail...")
+        connection.ehlo()
+
+        print("Starting TLS...")
+        connection.starttls(context=context)
+        connection.ehlo()
+
+        print("Authenticating...")
+        connection.login(my_email, my_password)
+
+        print("Sending email...")
+        connection.send_message(msg)
+
+    print("Email sent successfully!")
+
+except Exception as e:
+    print(f"Email error: {type(e).__name__}: {e}")
+    raise
+
+# print("Email sent successfully!")
