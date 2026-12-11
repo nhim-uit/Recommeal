@@ -20,7 +20,7 @@ if now.hour == 7:
     meal = "breakfast"
 elif now.hour == 12:
     meal = "lunch"
-elif now.hour == 19:
+elif now.hour == 18:
     meal = "dinner"
 
 msg = EmailMessage()
