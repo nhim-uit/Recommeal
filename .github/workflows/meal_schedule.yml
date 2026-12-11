@@ -9,9 +9,9 @@ on:
     # # 12:00 Vietnam time
     # - cron: "0 5 * * *"
 
-    # # 18:00 Vietnam time
-    # - cron: "40 14 * * *"
-    - cron: "*/5 * * * *"
+    # 18:00 Vietnam time
+    - cron: "55 14 * * *"
+    # - cron: "*/5 * * * *"
 
   workflow_dispatch:
 
