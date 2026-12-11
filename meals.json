@@ -1,0 +1,5 @@
+{
+  "breakfast": ["Phở bò", "Bánh mì ốp la", "Xôi mặn", "Bún riêu", "Cháo sườn", "Hủ tiếu", "Bánh cuốn", "Bánh mì thịt"],
+  "lunch": ["Cơm tấm sườn bì chả", "Bún thịt nướng", "Cơm gà Hội An", "Bún chả", "Mì Quảng", "Cơm chiên dương châu", "Bún bò Huế", "Gỏi cuốn"],
+  "dinner": ["Cá kho tộ", "Canh chua cá", "Thịt kho trứng", "Bò lúc lắc", "Lẩu thái", "Đậu hũ sốt cà", "Rau muống xào tỏi", "Bánh xèo"]
+}
